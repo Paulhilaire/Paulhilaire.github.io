@@ -377,6 +377,86 @@ a:active {
     padding: 14px 18px 14px 22px;
 }
 
+.course-menu {
+    max-width: 980px;
+    margin: 0 auto 14px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--surface-background), var(--page-background));
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-menu:hover,
+.course-menu[open] {
+    border-color: var(--primary-color);
+}
+
+.course-menu > summary {
+    position: relative;
+    padding: 16px 48px 16px 22px;
+    color: var(--text-color);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    list-style: none;
+}
+
+.course-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.course-menu > summary::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+.course-menu[open] > summary {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.course-menu[open] > summary::after {
+    content: "−";
+}
+
+.course-menu > summary:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -3px;
+}
+
+.course-intro {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    color: var(--text-color);
+    line-height: 1.7;
+    text-align: left;
+}
+
+.course-menu > .course-intro {
+    max-width: none;
+    margin: 14px 20px 0;
+}
+
+.course-menu-content {
+    padding: 16px;
+}
+
+.course-menu-content .qhw-grid {
+    margin-bottom: 0;
+}
+
+.course-menu-content .resource-panel {
+    margin-bottom: 0;
+}
+
 .qhw-number {
     color: var(--primary-color);
     font-size: 0.78rem;
