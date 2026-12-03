@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+  <title id="title">Future and past light cones in a spacetime diagram</title>
+  <desc id="desc">A Minkowski diagram with horizontal x and vertical ct axes. The 45-degree light-cone boundaries from event O enclose future and past timelike regions. Events outside the cone are spacelike separated and cannot causally influence O.</desc>
+  <defs>
+    <marker id="axis-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #182230; }
+      .label { font-size: 19px; font-weight: 600; }
+      .small { font-size: 16px; }
+      .axis { stroke: #344054; stroke-width: 2.4; }
+      .lightcone { stroke: #c2413b; stroke-width: 3; }
+      .boundary { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 6 6; }
+    </style>
+  </defs>
+  <rect width="900" height="650" fill="#fff"/>
+  <text x="60" y="42" font-size="25" font-weight="700">Causal structure around an event</text>
+  <text x="60" y="70" class="small" fill="#475467">Equal scales on x and ct; light travels along the 45° cone boundaries.</text>
+
+  <!-- Spacelike region background and future/past causal cones. -->
+  <rect x="170" y="105" width="560" height="450" fill="#f2f4f7"/>
+  <polygon points="450,330 730,105 170,105" fill="#dbeafe"/>
+  <polygon points="450,330 170,555 730,555" fill="#dbeafe"/>
+
+  <!-- Light-cone boundaries through O. -->
+  <line class="lightcone" x1="450" y1="330" x2="170" y2="105"/>
+  <line class="lightcone" x1="450" y1="330" x2="730" y2="105"/>
+  <line class="lightcone" x1="450" y1="330" x2="170" y2="555"/>
+  <line class="lightcone" x1="450" y1="330" x2="730" y2="555"/>
+
+  <!-- Coordinate axes. -->
+  <line class="axis" x1="110" y1="330" x2="790" y2="330" marker-end="url(#axis-arrow)"/>
+  <line class="axis" x1="450" y1="590" x2="450" y2="82" marker-end="url(#axis-arrow)"/>
+  <text class="label" x="798" y="338">x</text>
+  <text class="label" x="462" y="100">ct</text>
+  <circle cx="450" cy="330" r="7" fill="#182230"/>
+  <text class="label" x="464" y="354">O</text>
+
+  <!-- Regions and example events. -->
+  <text class="label" x="390" y="150" fill="#175cd3">Future</text>
+  <text class="small" x="350" y="174">timelike or lightlike</text>
+  <text class="label" x="390" y="510" fill="#175cd3">Past</text>
+  <text class="small" x="350" y="534">timelike or lightlike</text>
+  <text class="label" x="190" y="300">Spacelike</text>
+  <text class="small" x="190" y="322">no causal influence</text>
+  <text class="label" x="610" y="300">Spacelike</text>
+  <text class="small" x="610" y="322">no causal influence</text>
+  <text class="small" x="188" y="127" fill="#a12d28">lightlike boundary</text>
+  <text class="small" x="560" y="540" fill="#a12d28">lightlike boundary</text>
+
+  <g transform="translate(60 610)">
+    <rect x="0" y="-14" width="22" height="18" fill="#dbeafe" stroke="#98a2b3"/>
+    <text class="small" x="32" y="1">events causally reachable from or able to reach O</text>
+    <rect x="445" y="-14" width="22" height="18" fill="#f2f4f7" stroke="#98a2b3"/>
+    <text class="small" x="477" y="1">events spacelike separated from O</text>
+  </g>
+</svg>

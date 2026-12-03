@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Special relativity lecture notes by Paul Hilaire." />
+  <meta name="author" content="Paul Hilaire" />
+  <title>Special Relativity — Paul Hilaire</title>
+  <link href="styles/style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" />
+  <style>
+    .lecture-page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 5% 72px;
+    }
+
+    .lecture-heading {
+      margin: 0 0 10px;
+      color: var(--text-color);
+      text-align: left;
+    }
+
+    .lecture-intro {
+      margin: 0 0 24px;
+      color: var(--muted-color);
+      line-height: 1.65;
+    }
+
+    .lecture-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .lecture-tab {
+      padding: 10px 16px;
+      color: var(--text-color);
+      background: var(--surface-background);
+      border: 1px solid var(--border-color);
+      border-bottom: 0;
+      border-radius: 9px 9px 0 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .lecture-tab[aria-selected="true"] {
+      color: var(--page-background);
+      background: var(--primary-color);
+      border-color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    .lecture-panel {
+      min-width: 0;
+      max-width: none;
+      width: auto;
+      margin: 0;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--surface-background), var(--page-background));
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+
+    .lecture-panel[hidden] {
+      display: none;
+    }
+
+    .lecture-status {
+      min-height: 1.5em;
+      color: var(--muted-color);
+      font-size: 0.9rem;
+    }
+
+    .lecture-toc {
+      margin: 0 0 28px;
+      padding: 14px 18px;
+      background: var(--surface-background);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .lecture-toc summary {
+      color: var(--primary-color);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lecture-toc ul {
+      margin: 12px 0 0;
+      padding-left: 22px;
+    }
+
+    .lecture-toc ul ul {
+      margin: 4px 0;
+    }
+
+    .lecture-content {
+      color: var(--text-color);
+      font-size: 1.02rem;
+      line-height: 1.78;
+      overflow-wrap: anywhere;
+    }
+
+    .lecture-content[hidden] {
+      display: none;
+    }
+
+    .lecture-content h1,
+    .lecture-content h2,
+    .lecture-content h3,
+    .lecture-content h4,
+    .lecture-content h5 {
+      color: var(--primary-color);
+      line-height: 1.3;
+      scroll-margin-top: 150px;
+    }
+
+    .lecture-content h1 {
+      margin-top: 1.6em;
+      text-align: left;
+    }
+
+    .lecture-content h2 {
+      margin-top: 2em;
+      padding-bottom: 0.25em;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 1.65rem;
+    }
+
+    .lecture-content h3 {
+      margin-top: 1.6em;
+      font-size: 1.3rem;
+    }
+
+    .lecture-content p,
+    .lecture-content li {
+      line-height: 1.78;
+    }
+
+    .lecture-content img {
+      display: block;
+      max-width: min(100%, 820px);
+      max-height: 75vh;
+      height: auto;
+      margin: 24px auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .lecture-content table {
+      display: block;
+      max-width: 100%;
+      margin: 22px 0;
+      overflow-x: auto;
+      border-collapse: collapse;
+    }
+
+    .lecture-content th,
+    .lecture-content td {
+      padding: 9px 12px;
+      border: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .lecture-content th {
+      background: var(--surface-background);
+    }
+
+    .lecture-content blockquote {
+      margin: 20px 0;
+      padding: 4px 18px;
+      color: var(--muted-color);
+      border-left: 3px solid var(--primary-color);
+    }
+
+    .lecture-content pre {
+      max-width: 100%;
+      padding: 14px;
+      overflow-x: auto;
+      background: var(--surface-background);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    .lecture-content code {
+      padding: 0.12em 0.3em;
+      background: var(--surface-background);
+      border-radius: 4px;
+    }
+
+    .lecture-content pre code {
+      padding: 0;
+      background: transparent;
+    }
+
+    .missing-figure {
+      display: block;
+      margin: 20px auto;
+      padding: 14px;
+      color: var(--muted-color);
+      text-align: center;
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 650px) {
+      .lecture-page {
+        padding: 22px 5% 48px;
+      }
+
+      .lecture-tab {
+        flex: 1 1 100%;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        text-align: left;
+      }
+
+      .lecture-content {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$']],
+        displayMath: [['$$', '$$']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <header class="sticky-banner">
+    <div class="banner-container">
+      <div class="left column-banner">
+        <img src="./parts/images/photo_paul.png" alt="Paul Hilaire" class="profile-photo" height="100" />
+      </div>
+      <div class="right">
+        <h1>Paul Hilaire</h1>
+      </div>
+    </div>
+    <nav class="banner" aria-label="Main navigation">
+      <a class="button" href="./index.html">Home</a>
+      <a class="button" href="./cv.html">CV</a>
+      <a class="button" href="./research_interests.html">Research Interests</a>
+      <a class="button" href="./teaching.html">Teaching/Talks</a>
+      <a class="button" href="./group.html">Group</a>
+    </nav>
+  </header>
+
+  <main class="lecture-page">
+    <h2 class="lecture-heading">Special Relativity</h2>
+    <p class="lecture-intro">Lecture notes are imported directly from their Markdown source files. Select a lecture to read it; equations and figures are rendered in the browser.</p>
+
+    <div class="lecture-tabs" role="tablist" aria-label="Special relativity lectures">
+      <button class="lecture-tab" id="tab-lecture-1" type="button" role="tab" aria-selected="true" aria-controls="panel-lecture-1" tabindex="0" data-lecture="lecture-1">Lecture 1 · Introduction</button>
+      <button class="lecture-tab" id="tab-lecture-2" type="button" role="tab" aria-selected="false" aria-controls="panel-lecture-2" tabindex="-1" data-lecture="lecture-2">Lecture 2 · Lorentz Transformations</button>
+    </div>
+
+    <p class="lecture-status" id="lecture-status" role="status" aria-live="polite">Loading lecture…</p>
+    <div class="lecture-panels">
+      <section class="lecture-panel" id="panel-lecture-1" role="tabpanel" aria-labelledby="tab-lecture-1" tabindex="0">
+        <article class="lecture-content" id="lecture-1" aria-label="Lecture 1: Introduction"></article>
+      </section>
+      <section class="lecture-panel" id="panel-lecture-2" role="tabpanel" aria-labelledby="tab-lecture-2" tabindex="0" hidden>
+        <article class="lecture-content" id="lecture-2" aria-label="Lecture 2: Lorentz Transformations"></article>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const lectures = [
+      { key: 'lecture-1', file: 'Lecture 1 Introduction.md' },
+      { key: 'lecture-2', file: 'Lecture 2 Lorentz Transformations.md' }
+    ];
+    const loadedLectures = new Set();
+    const lectureStatus = document.getElementById('lecture-status');
+    const lectureTabs = [...document.querySelectorAll('.lecture-tab')];
+
+    function selectLecture(lectureKey, focusTab = false) {
+      document.querySelectorAll('.lecture-panel').forEach(panel => {
+        panel.hidden = panel.id !== `panel-${lectureKey}`;
+      });
+      lectureTabs.forEach(tab => {
+        const selected = tab.dataset.lecture === lectureKey;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focusTab) tab.focus();
+      });
+
+      const selectedLecture = lectures.find(lecture => lecture.key === lectureKey);
+      if (selectedLecture) renderLecture(selectedLecture);
+    }
+
+    function addTableOfContents(article, lectureKey) {
+      const marker = article.querySelector('[data-table-of-contents]');
+      if (!marker) return;
+
+      const headings = [...article.querySelectorAll('h2, h3')];
+      if (!headings.length) {
+        marker.remove();
+        return;
+      }
+
+      const details = document.createElement('details');
+      details.className = 'lecture-toc';
+      details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = 'On this page';
+      details.append(summary);
+
+      const list = document.createElement('ul');
+      let sublist = null;
+      headings.forEach((heading, index) => {
+        const slug = heading.textContent.trim().toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        heading.id = `${lectureKey}-${slug || 'section'}-${index + 1}`;
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `#${heading.id}`;
+        link.textContent = heading.textContent.trim();
+        item.append(link);
+
+        if (heading.tagName === 'H2') {
+          list.append(item);
+          sublist = document.createElement('ul');
+          item.append(sublist);
+        } else if (sublist) {
+          sublist.append(item);
+        } else {
+          list.append(item);
+        }
+      });
+
+      details.append(list);
+      marker.replaceWith(details);
+    }
+
+    async function renderLecture(lecture) {
+      if (loadedLectures.has(lecture.key)) return;
+      const article = document.getElementById(lecture.key);
+      const sourceUrl = new URL(`./docs/lectures/SpecialRelativity/md_files/${encodeURIComponent(lecture.file)}`, document.baseURI);
+      lectureStatus.textContent = `Loading ${lecture.file}…`;
+
+      try {
+        const response = await fetch(sourceUrl);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        let markdown = await response.text();
+
+        markdown = markdown.replace(/```table-of-contents\s*```/gi, '<div data-table-of-contents></div>');
+        markdown = markdown.replace(/!\[\[([^\]]+)\]\]/g, (_match, filename) => {
+          const imageName = filename.trim();
+          const figurePath = imageName.startsWith('figures/') ? imageName : `figures/${imageName}`;
+          return `![](<${figurePath}>)`;
+        });
+
+        article.innerHTML = marked.parse(markdown);
+        addTableOfContents(article, lecture.key);
+
+        article.querySelectorAll('img').forEach(image => {
+          const imagePath = image.getAttribute('src')?.trim();
+          if (!imagePath) {
+            const note = document.createElement('span');
+            note.className = 'missing-figure';
+            note.textContent = 'This image has no source path.';
+            image.replaceWith(note);
+            return;
+          }
+
+          image.src = new URL(imagePath, sourceUrl).href;
+          image.addEventListener('error', () => {
+            const note = document.createElement('span');
+            note.className = 'missing-figure';
+            note.textContent = `Image could not be loaded: ${imagePath}`;
+            image.replaceWith(note);
+          }, { once: true });
+        });
+
+        article.querySelectorAll('a[href]').forEach(link => {
+          const href = link.getAttribute('href');
+          if (href && !href.startsWith('#')) link.href = new URL(href, sourceUrl).href;
+        });
+
+        await MathJax.typesetPromise([article]);
+        loadedLectures.add(lecture.key);
+        lectureStatus.textContent = '';
+      } catch (error) {
+        lectureStatus.textContent = window.location.protocol === 'file:'
+          ? 'Browsers do not allow importing Markdown directly from file://. Open this page through the website or a local HTTP(S) server to read the lecture.'
+          : `Could not load or render ${lecture.file}: ${error.message}`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lectureTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectLecture(tab.dataset.lecture));
+        tab.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          let nextIndex = index;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % lectureTabs.length;
+          if (event.key === 'ArrowLeft') nextIndex = (index - 1 + lectureTabs.length) % lectureTabs.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = lectureTabs.length - 1;
+          selectLecture(lectureTabs[nextIndex].dataset.lecture, true);
+        });
+      });
+
+      selectLecture('lecture-1');
+    });
+  </script>
+</body>
+</html>

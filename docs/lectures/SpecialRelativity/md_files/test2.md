@@ -1,0 +1,1 @@
+![](figures/electromagnetic_wave.png)
