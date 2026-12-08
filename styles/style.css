@@ -250,6 +250,22 @@ a:active {
     color: var(--text-color);
 }
 
+.join-team .join-position-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 14px;
+    color: var(--page-background);
+    background: var(--primary-color);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.join-team .join-position-link:hover,
+.join-team .join-position-link:focus {
+    color: var(--text-color);
+    background: var(--surface-background);
+}
+
 @media (max-width: 650px) {
     .member-grid {
         grid-template-columns: 1fr;
@@ -759,5 +775,328 @@ a:active {
 
     .cv-section .image-cv {
         min-height: 90px;
+    }
+}
+
+/* Open-position page */
+.position-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 5% 72px;
+}
+
+.position-heading {
+    margin: 0 0 12px;
+    color: var(--text-color);
+    text-align: left;
+    line-height: 1.25;
+}
+
+.position-intro {
+    margin: 0 0 22px;
+    color: var(--muted-color);
+    line-height: 1.65;
+}
+
+.position-resources {
+    margin: 0 0 24px;
+}
+
+.position-download {
+    display: inline-block;
+    padding: 10px 16px;
+    color: var(--page-background) !important;
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.position-download:hover,
+.position-download:focus {
+    color: var(--text-color) !important;
+    background: var(--surface-background);
+}
+
+.position-content {
+    max-width: none;
+    margin: 0;
+    padding: 28px clamp(18px, 4vw, 40px);
+    background: linear-gradient(135deg, var(--surface-background), var(--page-background));
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    line-height: 1.7;
+}
+
+.position-content h3 {
+    margin: 28px 0 10px;
+    color: var(--primary-color);
+}
+
+.position-content h3:first-child {
+    margin-top: 0;
+}
+
+.position-content li + li {
+    margin-top: 6px;
+}
+
+.position-status {
+    min-height: 1.5em;
+    color: var(--muted-color);
+    font-size: 0.9rem;
+}
+
+.position-footer {
+    margin: 24px 0 0;
+}
+
+/* Special Relativity reader */
+.lecture-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 5% 72px;
+}
+
+.lecture-heading {
+    margin: 0 0 10px;
+    color: var(--text-color);
+    text-align: left;
+}
+
+.lecture-intro {
+    margin: 0 0 24px;
+    color: var(--muted-color);
+    line-height: 1.65;
+}
+
+.lecture-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.lecture-tab {
+    padding: 10px 16px;
+    color: var(--text-color);
+    background: var(--surface-background);
+    border: 1px solid var(--border-color);
+    border-bottom: 0;
+    border-radius: 9px 9px 0 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.lecture-tab[aria-selected="true"] {
+    color: var(--page-background);
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 700;
+}
+
+.lecture-panel {
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--surface-background), var(--page-background));
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.lecture-panel[hidden] {
+    display: none;
+}
+
+.lecture-resources {
+    margin: 0 0 22px;
+}
+
+.lecture-download,
+.back-to-top {
+    display: inline-block;
+    padding: 9px 14px;
+    color: var(--page-background) !important;
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lecture-download:hover,
+.back-to-top:hover {
+    color: var(--text-color) !important;
+    background: var(--surface-background);
+}
+
+.back-to-top-container {
+    margin-top: 28px;
+    text-align: right;
+}
+
+.lecture-status {
+    min-height: 1.5em;
+    color: var(--muted-color);
+    font-size: 0.9rem;
+}
+
+.lecture-toc {
+    margin: 0 0 28px;
+    padding: 14px 18px;
+    background: var(--surface-background);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.lecture-toc summary {
+    color: var(--primary-color);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lecture-toc ul {
+    margin: 12px 0 0;
+    padding-left: 22px;
+}
+
+.lecture-toc ul ul {
+    margin: 4px 0;
+}
+
+.lecture-content {
+    color: var(--text-color);
+    font-size: 1.02rem;
+    line-height: 1.78;
+    overflow-wrap: anywhere;
+}
+
+.lecture-content[hidden] {
+    display: none;
+}
+
+.lecture-content h1,
+.lecture-content h2,
+.lecture-content h3,
+.lecture-content h4,
+.lecture-content h5 {
+    color: var(--primary-color);
+    line-height: 1.3;
+    scroll-margin-top: 150px;
+}
+
+.lecture-content h1 {
+    margin-top: 1.6em;
+    text-align: left;
+}
+
+.lecture-content h2 {
+    margin-top: 2em;
+    padding-bottom: 0.25em;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.65rem;
+}
+
+.lecture-content h3 {
+    margin-top: 1.6em;
+    font-size: 1.3rem;
+}
+
+.lecture-content p,
+.lecture-content li {
+    line-height: 1.78;
+}
+
+.lecture-content img {
+    display: block;
+    max-width: min(100%, 820px);
+    max-height: 75vh;
+    height: auto;
+    margin: 24px auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.lecture-content table {
+    display: block;
+    max-width: 100%;
+    margin: 22px 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.lecture-content th,
+.lecture-content td {
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+}
+
+.lecture-content th {
+    background: var(--surface-background);
+}
+
+.lecture-content blockquote {
+    margin: 20px 0;
+    padding: 4px 18px;
+    color: var(--muted-color);
+    border-left: 3px solid var(--primary-color);
+}
+
+.lecture-content pre {
+    max-width: 100%;
+    padding: 14px;
+    overflow-x: auto;
+    background: var(--surface-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.lecture-content code {
+    padding: 0.12em 0.3em;
+    background: var(--surface-background);
+    border-radius: 4px;
+}
+
+.lecture-content pre code {
+    padding: 0;
+    background: transparent;
+}
+
+.lecture-content .math-source-display {
+    display: block;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.missing-figure {
+    display: block;
+    margin: 20px auto;
+    padding: 14px;
+    color: var(--muted-color);
+    text-align: center;
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+}
+
+@media (max-width: 650px) {
+    .lecture-page {
+        padding: 22px 5% 48px;
+    }
+
+    .lecture-tab {
+        flex: 1 1 100%;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        text-align: left;
+    }
+
+    .lecture-content {
+        font-size: 0.98rem;
     }
 }
